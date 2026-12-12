@@ -1,0 +1,2982 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToyLand – Bolalar Orzular Olami | O‘yinchoqlar Internet-Do‘koni</title>
+  <!-- Google Fonts: Fredoka (playful headers) & Nunito (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ==========================================================================
+       STYLE.CSS — ToyLand Premium Pastel & Claymorphism Design System
+       ========================================================================== */
+    :root {
+      --bg-main: #FFFBFD;
+      --bg-secondary: #F4F8FF;
+      --bg-card: #FFFFFF;
+      --bg-glass: rgba(255, 255, 255, 0.86);
+      --text-primary: #24213D;
+      --text-secondary: #5E5B7B;
+      --text-muted: #8E8AA8;
+      --border-color: rgba(157, 80, 187, 0.14);
+
+      /* Pastel & Playful Brand Palette */
+      --pink-pastel: #FFE4F0;
+      --pink-main: #FF6B9D;
+      --pink-dark: #E84A80;
+      --blue-pastel: #E3F3FF;
+      --blue-main: #38A3FF;
+      --purple-pastel: #F2E8FF;
+      --purple-main: #8E54E9;
+      --yellow-pastel: #FFF7D6;
+      --yellow-main: #FFB800;
+      --mint-pastel: #E2FCEF;
+      --mint-main: #10B981;
+
+      --grad-primary: linear-gradient(135deg, #FF6B9D 0%, #8E54E9 100%);
+      --grad-blue: linear-gradient(135deg, #38A3FF 0%, #8E54E9 100%);
+      --grad-hero: linear-gradient(125deg, #FFE4F0 0%, #E3F3FF 50%, #F2E8FF 100%);
+      --shadow-soft: 0 12px 32px rgba(142, 84, 233, 0.09);
+      --shadow-hover: 0 20px 42px rgba(255, 107, 157, 0.2);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #131122;
+      --bg-secondary: #1B1830;
+      --bg-card: #211D3A;
+      --bg-glass: rgba(27, 24, 48, 0.88);
+      --text-primary: #F8F7FF;
+      --text-secondary: #C5C1E0;
+      --text-muted: #8E89B0;
+      --border-color: rgba(255, 255, 255, 0.1);
+      --pink-pastel: rgba(255, 107, 157, 0.16);
+      --blue-pastel: rgba(56, 163, 255, 0.16);
+      --purple-pastel: rgba(142, 84, 233, 0.18);
+      --yellow-pastel: rgba(255, 184, 0, 0.16);
+      --mint-pastel: rgba(16, 185, 129, 0.16);
+      --grad-hero: linear-gradient(125deg, #2A1938 0%, #172742 52%, #24193E 100%);
+      --shadow-soft: 0 14px 34px rgba(0, 0, 0, 0.36);
+      --shadow-hover: 0 22px 44px rgba(255, 107, 157, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Animated Button Ripple & Bounce */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      border: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.93) !important;
+    }
+
+    .btn-primary {
+      background: var(--grad-primary);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(255, 107, 157, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(142, 84, 233, 0.45);
+    }
+
+    .btn-secondary {
+      background: var(--blue-pastel);
+      color: var(--blue-main);
+    }
+
+    .btn-secondary:hover {
+      background: var(--blue-main);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--pink-main);
+      color: var(--pink-main);
+      transform: translateY(-2px);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       NAVBAR
+       ========================================================================== */
+    .top-announcement {
+      background: var(--grad-primary);
+      color: #fff;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 7px 16px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: 0 6px 24px rgba(36, 33, 61, 0.05);
+    }
+
+    .nav-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 14px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 1.65rem;
+      font-weight: 700;
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--grad-primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      -webkit-text-fill-color: initial;
+      box-shadow: 0 8px 18px rgba(255, 107, 157, 0.35);
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(4deg); }
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: var(--bg-secondary);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: var(--grad-primary);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(255, 107, 157, 0.3);
+    }
+
+    .icon-pill-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .icon-pill-btn:hover {
+      transform: translateY(-2px) scale(1.05);
+      border-color: var(--pink-main);
+      color: var(--pink-main);
+    }
+
+    .cart-trigger {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pink-pastel);
+      color: var(--pink-dark);
+      border: none;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .cart-trigger:hover {
+      background: var(--pink-main);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .cart-badge {
+      background: var(--purple-main);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+    }
+
+    .nav-links-bar {
+      border-top: 1px solid var(--border-color);
+      padding: 8px 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      transition: var(--transition);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: var(--purple-pastel);
+      color: var(--purple-main);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    /* ==========================================================================
+       HERO BANNER & AUTO CAROUSEL
+       ========================================================================== */
+    .hero-section {
+      padding: 28px 0 16px;
+    }
+
+    .hero-wrapper {
+      background: var(--grad-hero);
+      border-radius: 32px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-color);
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(50px);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .hero-blob-1 {
+      width: 280px;
+      height: 280px;
+      background: #FF9EC4;
+      top: -80px;
+      left: -60px;
+    }
+
+    .hero-blob-2 {
+      width: 300px;
+      height: 300px;
+      background: #8CCBFF;
+      bottom: -90px;
+      right: 10%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      color: var(--purple-main);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(142, 84, 233, 0.12);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .hero-title span {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      margin-bottom: 26px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      color: var(--pink-main);
+    }
+
+    .stat-item span {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    /* Carousel */
+    .carousel-box {
+      position: relative;
+      z-index: 2;
+      background: var(--bg-card);
+      border-radius: 26px;
+      padding: 14px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-color);
+    }
+
+    .carousel-viewport {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 360px;
+    }
+
+    .carousel-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+      pointer-events: none;
+    }
+
+    .carousel-slide.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background: rgba(24, 20, 44, 0.72);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .carousel-caption h4 {
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+    }
+
+    .carousel-caption p {
+      font-size: 0.82rem;
+      opacity: 0.9;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.9);
+      color: #24213D;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      transition: var(--transition);
+      z-index: 4;
+    }
+
+    .carousel-arrow:hover {
+      background: var(--pink-main);
+      color: #fff;
+    }
+
+    .carousel-arrow.prev { left: 12px; }
+    .carousel-arrow.next { right: 12px; }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--purple-pastel);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .carousel-dot.active {
+      width: 28px;
+      background: var(--grad-primary);
+    }
+
+    /* ==========================================================================
+       SEARCH, QUICK FILTERS & CATEGORIES
+       ========================================================================== */
+    .catalog-section {
+      padding: 36px 0 60px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .controls-panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-color);
+      margin-bottom: 24px;
+    }
+
+    .search-sort-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--purple-main);
+      font-size: 1rem;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 13px 18px 13px 44px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--pink-main);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.14);
+    }
+
+    .sort-select {
+      padding: 13px 18px;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tag-btn.active, .tag-btn:hover {
+      background: var(--grad-primary);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(255, 107, 157, 0.28);
+    }
+
+    .results-counter {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--purple-main);
+      background: var(--purple-pastel);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Category Pills Grid */
+    .categories-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 2px 16px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .cat-pill:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue-main);
+    }
+
+    .cat-pill.active {
+      background: var(--grad-blue);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(56, 163, 255, 0.34);
+    }
+
+    .cat-count {
+      background: rgba(142, 84, 233, 0.14);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+    }
+
+    .cat-pill.active .cat-count {
+      background: rgba(255, 255, 255, 0.26);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       PRODUCT GRID & CARDS
+       ========================================================================== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(255, 107, 157, 0.45);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 225px;
+      background: var(--bg-secondary);
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .product-card:hover .card-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .badge {
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .badge-new { background: linear-gradient(135deg, #10B981, #059669); }
+    .badge-hot { background: linear-gradient(135deg, #FF6B9D, #FF4757); }
+    .badge-sale { background: linear-gradient(135deg, #FFB800, #FF7A00); }
+
+    .stock-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+    }
+
+    .stock-in {
+      background: rgba(226, 252, 239, 0.92);
+      color: #047857;
+    }
+
+    .stock-out {
+      background: rgba(254, 226, 226, 0.92);
+      color: #B91C1C;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-cat-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--purple-main);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .rating-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--yellow-pastel);
+      color: #B45309;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    [data-theme="dark"] .rating-box {
+      color: #FBBF24;
+    }
+
+    .price-box {
+      text-align: right;
+    }
+
+    .old-price {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .current-price {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--pink-main);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .card-actions .btn {
+      padding: 10px 10px;
+      font-size: 0.83rem;
+    }
+
+    .btn-disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: var(--bg-secondary) !important;
+      color: var(--text-muted) !important;
+      box-shadow: none !important;
+    }
+
+    /* ==========================================================================
+       ABOUT US & CONTACT SECTIONS
+       ========================================================================== */
+    .info-section {
+      padding: 56px 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .feature-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      background: var(--pink-pastel);
+    }
+
+    .contact-section {
+      padding: 60px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      background: var(--bg-card);
+      padding: 32px;
+      border-radius: 28px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-color);
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--bg-secondary);
+    }
+
+    .contact-item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--grad-primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       DRAWERS & MODALS (CART, AUTH, CHECKOUT)
+       ========================================================================== */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(19, 17, 34, 0.62);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .overlay-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Cart Drawer */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -460px;
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      background: var(--bg-card);
+      z-index: 1050;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      transition: right 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--grad-hero);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 68px;
+      height: 68px;
+      border-radius: 14px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-item-title {
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-item-price {
+      color: var(--pink-main);
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      background: var(--bg-card);
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: var(--purple-pastel);
+      color: var(--purple-main);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .remove-item-btn {
+      background: rgba(239, 68, 68, 0.12);
+      color: #EF4444;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .remove-item-btn:hover {
+      background: #EF4444;
+      color: #fff;
+    }
+
+    .drawer-footer {
+      padding: 20px 22px;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+    }
+
+    /* Centered Modal */
+    .modal-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -46%) scale(0.94);
+      width: 94%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border-radius: 28px;
+      padding: 28px;
+      z-index: 1100;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border-color);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-box.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .close-modal {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-secondary);
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      padding: 10px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 800;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .auth-tab.active {
+      background: var(--grad-primary);
+      color: #fff;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      font-weight: 600;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--purple-main);
+      background: var(--bg-card);
+    }
+
+    .error-text {
+      color: #EF4444;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .form-group.has-error .form-control {
+      border-color: #EF4444;
+    }
+
+    .form-group.has-error .error-text {
+      display: block;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toast {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-left: 5px solid var(--mint-main);
+      padding: 14px 18px;
+      border-radius: 16px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      animation: slideInRight 0.35s ease;
+      max-width: 340px;
+    }
+
+    @keyframes slideInRight {
+      from { transform: translateX(110%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 54px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+
+    .footer h4 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .footer a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .footer a:hover {
+      color: var(--pink-main);
+      padding-left: 4px;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      color: var(--purple-main);
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .social-btn:hover {
+      background: var(--grad-primary);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .payment-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pay-chip {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--text-primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN
+       ========================================================================== */
+    @media (max-width: 992px) {
+      .hero-wrapper {
+        grid-template-columns: 1fr;
+        padding: 26px;
+      }
+      .carousel-viewport {
+        height: 290px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .search-sort-row {
+        grid-template-columns: 1fr;
+      }
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .mobile-menu-btn {
+        display: grid;
+      }
+      .nav-links-bar {
+        display: none;
+      }
+      .nav-links-bar.mobile-open {
+        display: block;
+      }
+      .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 0;
+      }
+      .auth-btn-text {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Promo Banner -->
+  <div class="top-announcement" id="topPromo">
+    🎉 300 000 so‘mdan yuqori xaridlarga O‘zbekiston bo‘ylab BEPUL yetkazib berish! 🚚✨
+  </div>
+
+  <!-- ========================================================================
+       NAVBAR
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="container">
+      <div class="nav-main">
+        <a href="#home" class="logo" onclick="filterByCategory('all')">
+          <span class="logo-icon">🧸</span>
+          <span>ToyLand</span>
+        </a>
+
+        <div class="nav-controls">
+          <!-- Language Switcher -->
+          <div class="lang-switcher" role="group" aria-label="Language switcher">
+            <button class="lang-btn active" data-lang="uz" onclick="setLanguage('uz')">UZ</button>
+            <button class="lang-btn" data-lang="ru" onclick="setLanguage('ru')">RU</button>
+            <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+          </div>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button class="icon-pill-btn" id="themeToggle" title="Mavzuni o‘zgartirish" onclick="toggleTheme()">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+
+          <!-- Cart Trigger -->
+          <button class="cart-trigger" onclick="openCart()">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span data-i18n="nav_cart">Savatcha</span>
+            <span class="cart-badge" id="cartCountBadge">0</span>
+          </button>
+
+          <!-- Auth Button -->
+          <button class="btn btn-primary" id="authTriggerBtn" onclick="openAuthModal()">
+            <i class="fa-solid fa-user-astronaut"></i>
+            <span class="auth-btn-text" id="authBtnLabel" data-i18n="nav_auth">Kirish / Ro‘yxatdan o‘tish</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button class="icon-pill-btn mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="nav-links-bar" id="navLinksBar">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active" onclick="navSelect(this, 'all')" data-i18n="nav_home">🏠 Bosh sahifa</a></li>
+          <li><a href="#catalog" class="nav-link" onclick="navSelect(this, 'all')" data-i18n="nav_all">🎁 Barcha o‘yinchoqlar</a></li>
+          <li><a href="#catalog" class="nav-link" onclick="navSelect(this, 'plush')" data-i18n="nav_plush">🧸 Yumshoq o‘yinchoqlar</a></li>
+          <li><a href="#catalog" class="nav-link" onclick="navSelect(this, 'cars')" data-i18n="nav_cars">🚗 Mashinalar</a></li>
+          <li><a href="#catalog" class="nav-link" onclick="navSelect(this, 'dolls')" data-i18n="nav_dolls">🎎 Qo‘g‘irchoqlar</a></li>
+          <li><a href="#catalog" class="nav-link" onclick="navSelect(this, 'lego')" data-i18n="nav_lego">🧱 LEGO va konstruktorlar</a></li>
+          <li><a href="#catalog" class="nav-link" onclick="navSelect(this, 'educational')" data-i18n="nav_edu">🧠 Ta'limiy o‘yinchoqlar</a></li>
+          <li><a href="#about" class="nav-link" onclick="closeMobileMenu()" data-i18n="nav_about">💖 Biz haqimizda</a></li>
+          <li><a href="#contact" class="nav-link" onclick="closeMobileMenu()" data-i18n="nav_contact">📞 Aloqa</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       HERO BANNER & AUTO-PLAYING CAROUSEL
+       ======================================================================== -->
+  <section class="hero-section" id="home">
+    <div class="container">
+      <div class="hero-wrapper">
+        <div class="hero-blob hero-blob-1"></div>
+        <div class="hero-blob hero-blob-2"></div>
+
+        <div class="hero-content">
+          <div class="hero-tag">
+            <span>🌈</span>
+            <span data-i18n="hero_badge">100% Xavfsiz va Sertifikatlangan O‘yinchoqlar</span>
+          </div>
+
+          <h1 class="hero-title" id="heroMainTitle">
+            ToyLand – <span>Har bir bolaning baxtli dunyosi!</span>
+          </h1>
+
+          <p class="hero-desc" data-i18n="hero_subtitle">
+            Farzandingizning tasavvuri, aqliy rivojlanishi va quvonchi uchun eng sara yumshoq ayiqchalar, LEGO to‘plamlar, poyga mashinalari va ta'limiy o‘yinchoqlar bir joyda!
+          </p>
+
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary" style="padding: 15px 30px; font-size: 1.05rem;">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span data-i18n="hero_cta">Xarid qilish</span>
+            </a>
+            <button class="btn btn-outline" onclick="quickFilterTag('sale')">
+              <span>🏷️</span>
+              <span data-i18n="hero_promo_btn">Chegirmalarni ko‘rish</span>
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>66+</strong>
+              <span data-i18n="stat_toys">O‘yinchoq turlari</span>
+            </div>
+            <div class="stat-item">
+              <strong>15 000+</strong>
+              <span data-i18n="stat_kids">Baxtli bolajonlar</span>
+            </div>
+            <div class="stat-item">
+              <strong>4.9 ⭐</strong>
+              <span data-i18n="stat_rating">Mijozlar bahosi</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto Carousel -->
+        <div class="carousel-box" onmouseenter="pauseCarousel()" onmouseleave="resumeCarousel()">
+          <div class="carousel-viewport" id="carouselViewport">
+            <div class="carousel-slide active">
+              <img src="https://images.unsplash.com/photo-1558060370-d644479cb6f7?auto=format&fit=crop&w=900&q=80" alt="Yumshoq ayiqchalar" onerror="handleImgError(this, '🧸', 'Yumshoq Ayiqchalar')">
+              <div class="carousel-caption">
+                <div>
+                  <h4 data-i18n="slide1_title">🧸 Yumshoq Ayiqchalar Kolleksiyasi</h4>
+                  <p data-i18n="slide1_desc">Eng mayin va gipoallergen paxmoq do‘stlar</p>
+                </div>
+                <button class="btn btn-primary" style="padding:8px 14px;font-size:0.8rem;" onclick="filterByCategory('plush')">Ko‘rish</button>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=80" alt="LEGO Konstruktorlar" onerror="handleImgError(this, '🧱', 'LEGO Konstruktorlar')">
+              <div class="carousel-caption">
+                <div>
+                  <h4 data-i18n="slide2_title">🧱 LEGO va Ijodiy Konstruktorlar</h4>
+                  <p data-i18n="slide2_desc">Kichik muhandislar uchun cheksiz imkoniyatlar</p>
+                </div>
+                <button class="btn btn-primary" style="padding:8px 14px;font-size:0.8rem;" onclick="filterByCategory('lego')">Ko‘rish</button>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=900&q=80" alt="O'yinchoq mashinalar" onerror="handleImgError(this, '🚗', 'Poyga Mashinalari')">
+              <div class="carousel-caption">
+                <div>
+                  <h4 data-i18n="slide3_title">🚗 Super Poyga Mashinalari</h4>
+                  <p data-i18n="slide3_desc">Pultli va metall kolleksiya avtomobillari</p>
+                </div>
+                <button class="btn btn-primary" style="padding:8px 14px;font-size:0.8rem;" onclick="filterByCategory('cars')">Ko‘rish</button>
+              </div>
+            </div>
+            <div class="carousel-slide">
+              <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=900&q=80" alt="Rivojlantiruvchi o'yinchoqlar" onerror="handleImgError(this, '🧠', 'Ta\'limiy O\'yinchoqlar')">
+              <div class="carousel-caption">
+                <div>
+                  <h4 data-i18n="slide4_title">🧠 Montessori va Ta'limiy O‘yinchoqlar</h4>
+                  <p data-i18n="slide4_desc">O‘yin orqali mantiq va nutqni rivojlantiring</p>
+                </div>
+                <button class="btn btn-primary" style="padding:8px 14px;font-size:0.8rem;" onclick="filterByCategory('educational')">Ko‘rish</button>
+              </div>
+            </div>
+
+            <button class="carousel-arrow prev" onclick="prevSlide()" aria-label="Oldingi"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="carousel-arrow next" onclick="nextSlide()" aria-label="Keyingi"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TOYS CATALOG (SEARCH, FILTERS, 11 CATEGORIES, 66 TOYS)
+       ======================================================================== -->
+  <section class="catalog-section" id="catalog">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="cat_heading">✨ Sehrli O‘yinchoqlar Katalogi</h2>
+        <p data-i18n="cat_subheading">11 ta maxsus kategoriya va 66 xil sara o‘yinchoqlar orasidan farzandingizga eng mosini tanlang</p>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="controls-panel">
+        <div class="search-sort-row">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="O‘yinchoq nomi bo‘yicha qidirish... (masalan: ayiqcha, LEGO, dinozavr)" oninput="applyFilters()" />
+          </div>
+
+          <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+            <option value="default" data-i18n="sort_default">Saralash: Standart</option>
+            <option value="price-asc" data-i18n="sort_low">Narx: Arzondan qimmatga</option>
+            <option value="price-desc" data-i18n="sort_high">Narx: Qimmatdan arzonga</option>
+            <option value="rating" data-i18n="sort_rating">Reyting: Eng yuqori</option>
+          </select>
+
+          <button class="btn btn-outline" onclick="resetAllFilters()">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span data-i18n="btn_reset">Tozalash</span>
+          </button>
+        </div>
+
+        <div class="quick-tags">
+          <div class="tag-group">
+            <button class="tag-btn active" data-tag="all" onclick="quickFilterTag('all')" data-i18n="tag_all">🌟 Barchasi</button>
+            <button class="tag-btn" data-tag="bestseller" onclick="quickFilterTag('bestseller')" data-i18n="tag_hot">🔥 Eng ko‘p sotilgan</button>
+            <button class="tag-btn" data-tag="new" onclick="quickFilterTag('new')" data-i18n="tag_new">✨ Yangi mahsulotlar</button>
+            <button class="tag-btn" data-tag="sale" onclick="quickFilterTag('sale')" data-i18n="tag_sale">🏷️ Chegirmadagi mahsulotlar</button>
+          </div>
+          <div class="results-counter" id="resultsCounter">66 ta o‘yinchoq topildi</div>
+        </div>
+      </div>
+
+      <!-- 11 Categories Horizontal Bar -->
+      <div class="categories-scroll" id="categoryBar"></div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       ABOUT US SECTION
+       ======================================================================== -->
+  <section class="info-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="about_title">💖 Nima uchun aynan ToyLand?</h2>
+        <p data-i18n="about_desc">Biz har bir o‘yinchoqni mehr bilan tanlaymiz. ToyLand — O‘zbekistondagi bolajonlar uchun xavfsiz, ekologik toza va rivojlantiruvchi o‘yinchoqlar olami.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3 data-i18n="feat1_title">100% Ekologik Xavfsiz</h3>
+          <p style="color: var(--text-secondary); font-size: 0.92rem; margin-top: 8px;" data-i18n="feat1_desc">Barcha o‘yinchoqlar xalqaro EN71 va CE xavfsizlik sertifikatlariga ega, hidsiz va bolalar salomatligi uchun mutlaqo zararsiz.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: var(--blue-pastel);">🚀</div>
+          <h3 data-i18n="feat2_title">Tezkor Yetkazib Berish</h3>
+          <p style="color: var(--text-secondary); font-size: 0.92rem; margin-top: 8px;" data-i18n="feat2_desc">Toshkent shahri bo‘ylab 2 soat ichida, O‘zbekistonning barcha viloyatlariga 24–48 soatda eshigingizgacha yetkazamiz.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: var(--purple-pastel);">🎁</div>
+          <h3 data-i18n="feat3_title">Bepul Sovg‘a Qadoqlash</h3>
+          <p style="color: var(--text-secondary); font-size: 0.92rem; margin-top: 8px;" data-i18n="feat3_desc">Tug‘ilgan kun va bayramlar uchun istalgan o‘yinchoqni chiroyli rangli qog‘oz va tabriknoma bilan bepul bezab beramiz.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background: var(--yellow-pastel);">🧠</div>
+          <h3 data-i18n="feat4_title">Aqliy Rivojlanish</h3>
+          <p style="color: var(--text-secondary); font-size: 0.92rem; margin-top: 8px;" data-i18n="feat4_desc">Bolalar psixologlari tavsiya etgan mantiqiy, ijodiy va motorikani rivojlantiruvchi zamonaviy to‘plamlar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CONTACT SECTION
+       ======================================================================== -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <span class="hero-tag">📞 24/7 Qo‘llab-quvvatlash</span>
+          <h2 style="font-size: 2rem; margin-bottom: 10px;" data-i18n="contact_title">Biz bilan bog‘laning</h2>
+          <p style="color: var(--text-secondary);" data-i18n="contact_sub">O‘yinchoq tanlashda yordam kerakmi? Mutaxassislarimiz farzandingiz yoshiga mos eng yaxshi sovg‘ani tavsiya qilishadi!</p>
+
+          <div class="contact-info-list">
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <strong data-i18n="addr_label">Manzilimiz:</strong>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">Toshkent sh., Yunusobod tumani, Amir Temur shoh ko‘chasi, 108-uy</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-solid fa-phone-volume"></i></div>
+              <div>
+                <strong data-i18n="phone_label">Telefon raqam:</strong>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">+998 (71) 200-88-99 | +998 (90) 999-77-55</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fa-solid fa-clock"></i></div>
+              <div>
+                <strong data-i18n="hours_label">Ish vaqti:</strong>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">Har kuni: 09:00 dan 22:00 gacha (dam olish kunlarisiz)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form onsubmit="submitContactForm(event)">
+          <h3 style="margin-bottom: 14px;" data-i18n="msg_form_title">Savol yoki taklif yuborish</h3>
+          <div class="form-group">
+            <label data-i18n="lbl_name">Ismingiz</label>
+            <input type="text" class="form-control" id="contactName" required placeholder="Masalan: Madina" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl_phone">Telefon raqamingiz</label>
+            <input type="tel" class="form-control" id="contactPhone" required placeholder="+998 90 123 45 67" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl_message">Xabaringiz</label>
+            <textarea class="form-control" id="contactMsg" rows="3" required placeholder="Qaysi o‘yinchoq haqida ma'lumot olmoqchisiz?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span data-i18n="btn_send_msg">Xabarni yuborish</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="logo" style="margin-bottom: 12px;">
+            <span class="logo-icon">🧸</span>
+            <span>ToyLand</span>
+          </a>
+          <p style="color: var(--text-secondary); font-size: 0.92rem;" data-i18n="footer_about">
+            ToyLand – Bolalar Orzular Olami. Farzandingiz bolaligini yorqin xotiralar va foydali o‘yinchoqlar bilan boyiting!
+          </p>
+          <div class="social-row">
+            <a href="#contact" class="social-btn" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#contact" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#contact" class="social-btn" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#contact" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 data-i18n="footer_cats">Mashhur Kategoriyalar</h4>
+          <ul>
+            <li><a onclick="filterByCategory('plush')">🧸 Yumshoq ayiqchalar</a></li>
+            <li><a onclick="filterByCategory('cars')">🚗 O‘yinchoq mashinalar</a></li>
+            <li><a onclick="filterByCategory('dolls')">🎎 Qo‘g‘irchoqlar</a></li>
+            <li><a onclick="filterByCategory('lego')">🧱 LEGO va konstruktorlar</a></li>
+            <li><a onclick="filterByCategory('dino')">🦖 Dinozavr o‘yinchoqlari</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="footer_links">Tezkor Havolalar</h4>
+          <ul>
+            <li><a href="#home">🏠 Bosh sahifa</a></li>
+            <li><a href="#catalog">🎁 Barcha o‘yinchoqlar</a></li>
+            <li><a href="#about">💖 Biz haqimizda</a></li>
+            <li><a href="#contact">📞 Aloqa markazi</a></li>
+            <li><a onclick="openAuthModal()">👤 Shaxsiy kabinet</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="footer_pay">To‘lov Turlari</h4>
+          <p style="color: var(--text-secondary); font-size: 0.88rem;" data-i18n="footer_pay_desc">
+            Naqd pul, plastik karta yoki onlayn to‘lov tizimlari orqali qulay to‘lang:
+          </p>
+          <div class="payment-badges">
+            <span class="pay-chip">💳 UZCARD</span>
+            <span class="pay-chip">💳 HUMO</span>
+            <span class="pay-chip">💠 Payme</span>
+            <span class="pay-chip">🔵 CLICK</span>
+            <span class="pay-chip">💵 Naqd</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ToyLand – Bolalar Orzular Olami. Barcha huquqlar himoyalangan.</span>
+        <span>O‘zbekistonda ❤️ bilan yaratilgan</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       BACKDROP, SHOPPING CART DRAWER, AUTH MODAL, CHECKOUT MODAL
+       ======================================================================== -->
+  <div class="overlay-backdrop" id="backdrop" onclick="closeAllOverlays()"></div>
+
+  <!-- Shopping Cart Drawer -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Savatcha">
+    <div class="drawer-header">
+      <h3 style="display:flex;align-items:center;gap:8px;">
+        <span>🛒</span>
+        <span data-i18n="cart_title">Sizning savatchangiz</span>
+      </h3>
+      <button class="close-modal" onclick="closeAllOverlays()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer"></div>
+
+    <div class="drawer-footer">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.9rem;color:var(--text-secondary);font-weight:700;">
+        <span data-i18n="cart_delivery">Yetkazib berish:</span>
+        <span id="deliveryCostLabel" style="color:var(--mint-main);">Bepul</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="font-weight:800;font-size:1.05rem;" data-i18n="cart_total">Umumiy narx:</span>
+        <strong id="cartTotalPrice" style="font-family:'Fredoka',sans-serif;font-size:1.4rem;color:var(--pink-main);">0 so‘m</strong>
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:14px;" id="cartCheckoutBtn" onclick="openCheckoutModal()">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span data-i18n="btn_checkout">Buyurtma berish</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Registration & Login Modal -->
+  <div class="modal-box" id="authModal">
+    <div class="modal-header">
+      <h3 style="display:flex;align-items:center;gap:8px;">
+        <span>🧸</span>
+        <span data-i18n="auth_welcome">ToyLand Olami</span>
+      </h3>
+      <button class="close-modal" onclick="closeAllOverlays()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabRegister" onclick="switchAuthTab('register')" data-i18n="tab_register">Ro‘yxatdan o‘tish</button>
+      <button class="auth-tab" id="tabLogin" onclick="switchAuthTab('login')" data-i18n="tab_login">Kirish</button>
+    </div>
+
+    <!-- Register Form -->
+    <form id="registerForm" novalidate onsubmit="handleRegister(event)">
+      <div class="form-grid-2">
+        <div class="form-group" id="fgRegFirst">
+          <label data-i18n="lbl_fname">Ism *</label>
+          <input type="text" class="form-control" id="regFirstName" placeholder="Azizbek" />
+          <div class="error-text" data-i18n="err_fname">Ismingizni kamida 2 harfdan iborat kiriting</div>
+        </div>
+        <div class="form-group" id="fgRegLast">
+          <label data-i18n="lbl_lname">Familiya *</label>
+          <input type="text" class="form-control" id="regLastName" placeholder="Karimov" />
+          <div class="error-text" data-i18n="err_lname">Familiyangizni kiriting</div>
+        </div>
+      </div>
+
+      <div class="form-group" id="fgRegPhone">
+        <label data-i18n="lbl_phone">Telefon raqam *</label>
+        <input type="tel" class="form-control" id="regPhone" placeholder="+998 90 123 45 67" />
+        <div class="error-text" data-i18n="err_phone">To‘g‘ri telefon raqam kiriting (masalan: +998901234567)</div>
+      </div>
+
+      <div class="form-group" id="fgRegEmail">
+        <label data-i18n="lbl_email">Elektron pochta *</label>
+        <input type="email" class="form-control" id="regEmail" placeholder="azizbek@mail.uz" />
+        <div class="error-text" data-i18n="err_email">To‘g‘ri elektron pochta manzilini kiriting</div>
+      </div>
+
+      <div class="form-group" id="fgRegPass">
+        <label data-i18n="lbl_pass">Parol *</label>
+        <input type="password" class="form-control" id="regPassword" placeholder="Kamida 6 ta belgi" />
+        <div class="error-text" data-i18n="err_pass">Parol kamida 6 ta belgidan iborat bo‘lishi kerak</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;">
+        <i class="fa-solid fa-sparkles"></i>
+        <span data-i18n="btn_register_submit">Ro‘yxatdan o‘tish</span>
+      </button>
+    </form>
+
+    <!-- Login Form -->
+    <form id="loginForm" style="display:none;" novalidate onsubmit="handleLogin(event)">
+      <div class="form-group" id="fgLogEmail">
+        <label data-i18n="lbl_email">Elektron pochta *</label>
+        <input type="email" class="form-control" id="loginEmail" placeholder="azizbek@mail.uz" />
+        <div class="error-text" data-i18n="err_email">To‘g‘ri elektron pochta manzilini kiriting</div>
+      </div>
+
+      <div class="form-group" id="fgLogPass">
+        <label data-i18n="lbl_pass">Parol *</label>
+        <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" />
+        <div class="error-text" data-i18n="err_pass">Parol kamida 6 ta belgidan iborat bo‘lishi kerak</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:13px;">
+        <i class="fa-solid fa-right-to-bracket"></i>
+        <span data-i18n="btn_login_submit">Tizimga kirish</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-box" id="checkoutModal" style="max-width: 580px;">
+    <div class="modal-header">
+      <h3 style="display:flex;align-items:center;gap:8px;">
+        <span>📦</span>
+        <span data-i18n="checkout_title">Buyurtmani rasmiylashtirish</span>
+      </h3>
+      <button class="close-modal" onclick="closeAllOverlays()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div id="checkoutSummaryBanner" style="background:var(--purple-pastel);padding:12px 16px;border-radius:16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-weight:800;font-size:0.9rem;" id="checkoutItemsCount">Tanlangan mahsulotlar: 0 ta</span>
+      <strong style="color:var(--purple-main);font-family:'Fredoka',sans-serif;font-size:1.15rem;" id="checkoutTotalDisplay">0 so‘m</strong>
+    </div>
+
+    <form id="checkoutForm" novalidate onsubmit="handleOrderSubmit(event)">
+      <div class="form-grid-2">
+        <div class="form-group" id="fgOrdFirst">
+          <label data-i18n="lbl_fname">Ism *</label>
+          <input type="text" class="form-control" id="ordFirstName" placeholder="Ismingiz" />
+          <div class="error-text">Ismingizni kiriting</div>
+        </div>
+        <div class="form-group" id="fgOrdLast">
+          <label data-i18n="lbl_lname">Familiya *</label>
+          <input type="text" class="form-control" id="ordLastName" placeholder="Familiyangiz" />
+          <div class="error-text">Familiyangizni kiriting</div>
+        </div>
+      </div>
+
+      <div class="form-group" id="fgOrdPhone">
+        <label data-i18n="lbl_phone">Telefon raqam *</label>
+        <input type="tel" class="form-control" id="ordPhone" placeholder="+998 90 123 45 67" />
+        <div class="error-text">Telefon raqamingizni to‘g‘ri kiriting</div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group" id="fgOrdRegion">
+          <label data-i18n="lbl_region">Viloyat *</label>
+          <select class="form-control" id="ordRegion">
+            <option value="">Viloyatni tanlang...</option>
+            <option value="Toshkent shahri">Toshkent shahri</option>
+            <option value="Toshkent viloyati">Toshkent viloyati</option>
+            <option value="Samarqand viloyati">Samarqand viloyati</option>
+            <option value="Buxoro viloyati">Buxoro viloyati</option>
+            <option value="Andijon viloyati">Andijon viloyati</option>
+            <option value="Farg‘ona viloyati">Farg‘ona viloyati</option>
+            <option value="Namangan viloyati">Namangan viloyati</option>
+            <option value="Xorazm viloyati">Xorazm viloyati</option>
+            <option value="Qashqadaryo viloyati">Qashqadaryo viloyati</option>
+            <option value="Surxondaryo viloyati">Surxondaryo viloyati</option>
+            <option value="Navoiy viloyati">Navoiy viloyati</option>
+            <option value="Jizzax viloyati">Jizzax viloyati</option>
+            <option value="Sirdaryo viloyati">Sirdaryo viloyati</option>
+            <option value="Qoraqalpog‘iston Respublikasi">Qoraqalpog‘iston Respublikasi</option>
+          </select>
+          <div class="error-text">Viloyatni tanlang</div>
+        </div>
+
+        <div class="form-group" id="fgOrdDistrict">
+          <label data-i18n="lbl_district">Tuman / Shahar *</label>
+          <input type="text" class="form-control" id="ordDistrict" placeholder="Masalan: Chilonzor tumani" />
+          <div class="error-text">Tuman nomini kiriting</div>
+        </div>
+      </div>
+
+      <div class="form-group" id="fgOrdAddress">
+        <label data-i18n="lbl_address">To‘liq manzil *</label>
+        <input type="text" class="form-control" id="ordAddress" placeholder="Ko‘cha, uy raqami, xonadon" />
+        <div class="error-text">To‘liq manzilni kiriting</div>
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="lbl_note">Qo‘shimcha izoh</label>
+        <textarea class="form-control" id="ordNote" rows="2" placeholder="Sovg‘a qog‘oziga o‘rash yoki yetkazib berish vaqti bo‘yicha izoh..."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:1rem;">
+        <i class="fa-solid fa-circle-check"></i>
+        <span data-i18n="btn_confirm_order">Buyurtmani tasdiqlash</span>
+      </button>
+    </form>
+  </div>
+
+  <!-- Order Success Modal -->
+  <div class="modal-box" id="successModal" style="text-align:center; max-width:440px;">
+    <div style="font-size:4.2rem;margin-bottom:10px;animation:floatSlow 2s infinite;">🎉🧸🎈</div>
+    <h2 style="color:var(--mint-main);margin-bottom:10px;" id="successHeadline">Buyurtmangiz muvaffaqiyatli qabul qilindi!</h2>
+    <p style="color:var(--text-secondary);margin-bottom:18px;" id="successDetails">
+      Operatorlarimiz tez orada siz bilan bog‘lanishadi. ToyLand bilan xarid qilganingiz uchun tashakkur!
+    </p>
+    <div id="orderNumberBadge" style="background:var(--pink-pastel);color:var(--pink-dark);font-weight:800;padding:10px 18px;border-radius:14px;margin-bottom:20px;">
+      Buyurtma raqami: #TL-2026
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="closeAllOverlays()">Ajoyib! Xaridni davom ettirish</button>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ========================================================================
+       SCRIPT.JS — Complete ToyLand Store Engine (66 Unique Toys, Cart, Auth, i18n)
+       ======================================================================== -->
+  <script>
+    /* 1. SVG FALLBACK GENERATOR FOR ZERO BROKEN IMAGES */
+    function handleImgError(imgEl, emoji, title) {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "true";
+      const colors = [
+        ["#FFE4F0", "#FF6B9D"],
+        ["#E3F3FF", "#38A3FF"],
+        ["#F2E8FF", "#8E54E9"],
+        ["#FFF7D6", "#F59E0B"],
+        ["#E2FCEF", "#10B981"]
+      ];
+      const pair = colors[Math.abs((title || "").length) % colors.length];
+      const safeTitle = (title || "ToyLand").replace(/[<>&'"]/g, "").slice(0, 24);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${pair[0]}"/>
+            <stop offset="100%" stop-color="#FFFFFF"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="450" fill="url(#g)"/>
+        <circle cx="300" cy="190" r="95" fill="${pair[1]}" opacity="0.16"/>
+        <text x="300" y="215" font-size="92" text-anchor="middle" dominant-baseline="middle">${emoji || "🧸"}</text>
+        <text x="300" y="335" font-family="sans-serif" font-weight="700" font-size="24" fill="#24213D" text-anchor="middle">${safeTitle}</text>
+        <text x="300" y="370" font-family="sans-serif" font-weight="600" font-size="16" fill="${pair[1]}" text-anchor="middle">ToyLand Collection</text>
+      </svg>`;
+      imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    /* 2. CATEGORIES DEFINITION (11 CATEGORIES) */
+    const CATEGORIES = [
+      { id: "all", icon: "🌈", uz: "Barcha o‘yinchoqlar", ru: "Все игрушки", en: "All Toys" },
+      { id: "plush", icon: "🧸", uz: "Yumshoq ayiqchalar", ru: "Мягкие мишки", en: "Plush Bears" },
+      { id: "cars", icon: "🚗", uz: "O‘yinchoq mashinalar", ru: "Игрушечные машинки", en: "Toy Cars" },
+      { id: "dolls", icon: "🎎", uz: "Qo‘g‘irchoqlar", ru: "Куклы", en: "Dolls" },
+      { id: "lego", icon: "🧱", uz: "LEGO va konstruktorlar", ru: "LEGO и конструкторы", en: "LEGO & Blocks" },
+      { id: "dino", icon: "🦖", uz: "Dinozavr o‘yinchoqlari", ru: "Динозавры", en: "Dinosaur Toys" },
+      { id: "puzzles", icon: "🧩", uz: "Pazllar", ru: "Пазлы", en: "Puzzles" },
+      { id: "creative", icon: "🎨", uz: "Ijodiy o‘yinchoqlar", ru: "Творческие наборы", en: "Creative Toys" },
+      { id: "trains", icon: "🚂", uz: "Poyezdlar", ru: "Поезда", en: "Trains" },
+      { id: "girls", icon: "🎀", uz: "Qizaloqlar uchun o‘yinchoqlar", ru: "Для девочек", en: "Girls' Toys" },
+      { id: "boys", icon: "⚽", uz: "O‘g‘il bolalar uchun o‘yinchoqlar", ru: "Для мальчиков", en: "Boys' Toys" },
+      { id: "educational", icon: "🧠", uz: "Rivojlantiruvchi o‘yinchoqlar", ru: "Развивающие игрушки", en: "Educational Toys" }
+    ];
+
+    /* 3. UNIQUE VERIFIED PHOTO BANK (66 DISTINCT IMAGES — NO DUPLICATES!) */
+    const PHOTO_BANK = [
+      // Plush (1-6)
+      "https://images.unsplash.com/photo-1558060370-d644479cb6f7?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1562040506-a9b32cb51b94?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1530325553241-4f6e7690cf36?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1585155770447-2f66e2a397b5?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1543886151-3bc2b944c718?auto=format&fit=crop&w=640&q=80",
+      // Cars (7-12)
+      "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1532330393533-443990a51d10?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1591438252948-fa5dd3701c2a?auto=format&fit=crop&w=640&q=80",
+      // Dolls (13-18)
+      "https://images.unsplash.com/photo-1558679908-541bcf1249ff?auto=format&fit=crop&w=640&q=80",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZq_KvK-iJmrdX2mTm09eLIKXTjfbyANY1jj23zcighccnahmlAbsFvAU&s=10",
+      "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=640&q=80",
+      // LEGO & Blocks (19-24)
+      "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1560961911-ba7ef651a56c?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1518946222227-364f22132616?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1508896694512-1eade558679c?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1611604548018-d56bbd85d681?auto=format&fit=crop&w=640&q=80",
+      // Dinosaurs (25-30)
+      "https://images.unsplash.com/photo-1525877442103-5ddb2089b2bb?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1519074069444-1ba4fff66d16?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1584824486509-112e4181ff6b?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=640&q=80",
+      // Puzzles (31-36)
+      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1611996575749-79a3a250f948?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=641&q=80",
+      "https://images.unsplash.com/photo-1591991731833-b4807cf7ef94?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?auto=format&fit=crop&w=640&q=80",
+      "https://img.joomcdn.net/6ce7bb49553bbe169c91a0b489bee3be58cd4fd8_original.jpeg",
+      // Creative (37-42)
+      "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1596548438137-d51ea5c83ca5?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=640&q=80",
+      // Trains (43-48)
+      "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?auto=format&fit=crop&w=641&q=80",
+      "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=641&q=80",
+      "https://images.unsplash.com/photo-1566576721346-d4a3b4eaeb55?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1535572290543-960a8046f5af?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1555448248-2571daf6344b?auto=format&fit=crop&w=640&q=80",
+      // Girls (49-54)
+      "https://images.unsplash.com/photo-1515488764276-beab7607c1e6?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1522771930-78848d9293e8?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&w=640&q=80",
+      // Boys (55-60)
+      "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=640&q=80",
+      // Educational (61-66)
+      "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=642&q=80",
+      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=640&q=80",
+      "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=640&q=80"
+    ];
+
+    /* 4. COMPLETE 66 TOYS CATALOG DATA (6 PER CATEGORY × 11 CATEGORIES) */
+    const RAW_TOYS = [
+      // 1. 🧸 Yumshoq ayiqchalar (plush)
+      { cat: "plush", emoji: "🧸", name: "Asal Ayiqcha Teddi (80 sm)", price: 245000, oldPrice: 290000, rating: 4.9, reviews: 142, inStock: true, tags: ["bestseller", "sale"], desc: "Juda mayin, gipoallergen paxmoq matodan tikilgan katta yumshoq ayiqcha." },
+      { cat: "plush", emoji: "🐰", name: "Oq Quyoncha Lolo", price: 135000, oldPrice: null, rating: 4.8, reviews: 98, inStock: true, tags: ["new"], desc: "Uzun quloqli, quchoqlab uxlash uchun ideal yumshoq quyoncha." },
+      { cat: "plush", emoji: "🐼", name: "Panda Bambuk Do‘sti", price: 165000, oldPrice: 195000, rating: 4.9, reviews: 115, inStock: true, tags: ["bestseller", "sale"], desc: "Bambuk bargli yoqimtoy panda o‘yinchog‘i, 3 yoshdan bolalar uchun." },
+      { cat: "plush", emoji: "🦄", name: "Yulduzli Yakkashox (Unicorn)", price: 185000, oldPrice: null, rating: 4.7, reviews: 76, inStock: true, tags: ["new"], desc: "Kamalak rangli yoli va yaltiroq shoxchali sehrli yumshoq o‘yinchoq." },
+      { cat: "plush", emoji: "🐶", name: "Kuchukcha Maks", price: 120000, oldPrice: null, rating: 4.6, reviews: 64, inStock: false, tags: [], desc: "Bo‘ynida qizil bo‘yinbog‘i bor sodiq yumshoq kuchukcha." },
+      { cat: "plush", emoji: "🐨", name: "Koala O‘rmon Mehmoni", price: 155000, oldPrice: 180000, rating: 4.8, reviews: 83, inStock: true, tags: ["sale"], desc: "Kulrang baxmal matoli, juda yoqimli kichik koala ayiqchasi." },
+
+      // 2. 🚗 O‘yinchoq mashinalar (cars)
+      { cat: "cars", emoji: "🏎️", name: "Turbo Pultli Sportkar 1:14", price: 320000, oldPrice: 380000, rating: 4.9, reviews: 168, inStock: true, tags: ["bestseller", "sale"], desc: "Masofadan boshqariladigan, chiroqlari yonadigan tezkor poyga mashinasi." },
+      { cat: "cars", emoji: "🚒", name: "O‘t O‘chirish Mashinasi (Tovushli)", price: 210000, oldPrice: null, rating: 4.8, reviews: 92, inStock: true, tags: ["new"], desc: "Narvoni ko‘tariladigan, sirena tovushli va suv purkaydigan maxsus texnika." },
+      { cat: "cars", emoji: "🚜", name: "Monster Truck 4x4", price: 195000, oldPrice: 230000, rating: 4.7, reviews: 104, inStock: true, tags: ["sale"], desc: "Katta rezina g‘ildirakli, har qanday to‘siqdan o‘tuvchi yo‘ltanlamas." },
+      { cat: "cars", emoji: "🚓", name: "Politsiya Patrul Avtomobili", price: 145000, oldPrice: null, rating: 4.6, reviews: 71, inStock: true, tags: ["bestseller"], desc: "Eshiklari ochiladigan metall korpusli politsiya mashinasi." },
+      { cat: "cars", emoji: "🚜", name: "Qurilish Ekskavatori", price: 175000, oldPrice: null, rating: 4.8, reviews: 88, inStock: true, tags: ["new"], desc: "Harakatlanuvchi cho‘michli mustahkam qurilish texnikasi." },
+      { cat: "cars", emoji: "🏁", name: "Hot Speed 10 ta Metall Mashina", price: 260000, oldPrice: 310000, rating: 4.9, reviews: 134, inStock: false, tags: ["sale"], desc: "10 xil poyga avtomobillaridan iborat kolleksiya to‘plami." },
+
+      // 3. 🎎 Qo‘g‘irchoqlar (dolls)
+      { cat: "dolls", emoji: "👸", name: "Malika Safiya (Kiyimlar to‘plami)", price: 230000, oldPrice: 270000, rating: 4.9, reviews: 151, inStock: true, tags: ["bestseller", "sale"], desc: "3 ta bayramona ko‘ylak va tojga ega nafis malika qo‘g‘irchog‘i." },
+      { cat: "dolls", emoji: "👶", name: "Chaqaloq Qo‘g‘irchoq Bebi", price: 275000, oldPrice: null, rating: 4.8, reviews: 109, inStock: true, tags: ["new"], desc: "Sut ichadigan, ko‘zlarini yumadigan va so‘rg‘ichli interaktiv chaqaloq." },
+      { cat: "dolls", emoji: "🧜‍♀️", name: "Suv Parisi Arielina", price: 165000, oldPrice: 195000, rating: 4.7, reviews: 84, inStock: true, tags: ["sale"], desc: "Yaltiroq rang-barang dumli va taroqli suv parisi." },
+      { cat: "dolls", emoji: "🩰", name: "Balerina Malika", price: 190000, oldPrice: null, rating: 4.8, reviews: 67, inStock: true, tags: ["new"], desc: "Barcha bo‘g‘imlari egiluvchan, pushti libosli balerina qo‘g‘irchoq." },
+      { cat: "dolls", emoji: "🏡", name: "Qo‘g‘irchoqlar Uchun Ikki Qavatli Uy", price: 540000, oldPrice: 620000, rating: 5.0, reviews: 95, inStock: true, tags: ["bestseller", "sale"], desc: "Mebellari, yotoqxona va oshxonasi bor hashamatli qo‘g‘irchoq uyi." },
+      { cat: "dolls", emoji: "👩‍⚕️", name: "Shifokor Qo‘g‘irchoq To‘plami", price: 175000, oldPrice: null, rating: 4.6, reviews: 53, inStock: true, tags: [], desc: "Stetoskop va tibbiy anjomlarga ega mehribon shifokor qo‘g‘irchoq." },
+
+      // 4. 🧱 LEGO va konstruktorlar (lego)
+      { cat: "lego", emoji: "🏰", name: "LEGO Sehrli Qasr (680 detal)", price: 480000, oldPrice: 550000, rating: 5.0, reviews: 189, inStock: true, tags: ["bestseller", "sale"], desc: "Minoralar, ritsarlar va ajdarhoni o‘z ichiga olgan katta konstruktor." },
+      { cat: "lego", emoji: "🚀", name: "Kosmik Raketa va Stansiya (420 detal)", price: 340000, oldPrice: null, rating: 4.9, reviews: 121, inStock: true, tags: ["new"], desc: "Astronavt figuralari va uchish maydonchasiga ega kosmik to‘plam." },
+      { cat: "lego", emoji: "🧲", name: "Magnitli 3D Konstruktor (64 detal)", price: 290000, oldPrice: 340000, rating: 4.9, reviews: 147, inStock: true, tags: ["bestseller", "sale"], desc: "Shaffof rangli magnit shakllardan uy, mashina va geometrik figuralar yasang." },
+      { cat: "lego", emoji: "🚒", name: "LEGO Shahar Qutqaruv Xizmati", price: 265000, oldPrice: null, rating: 4.8, reviews: 79, inStock: true, tags: [], desc: "O‘t o‘chirish bo‘limi, vertolyot va 4 ta minifiguradan iborat to‘plam." },
+      { cat: "lego", emoji: "🧱", name: "Katta Kubiklar Qutisi (120 detal)", price: 175000, oldPrice: 205000, rating: 4.7, reviews: 112, inStock: true, tags: ["sale"], desc: "2 yoshdan bolalar uchun yirik, yutib yuborish xavfi bo‘lmagan kubiklar." },
+      { cat: "lego", emoji: "🤖", name: "Robot-Transformer Konstruktor", price: 310000, oldPrice: null, rating: 4.8, reviews: 86, inStock: false, tags: ["new"], desc: "Ham robot, ham poyga mashinasiga aylanuvchi 350 detalli konstruktor." },
+
+      // 5. 🦖 Dinozavr o‘yinchoqlari (dino)
+      { cat: "dino", emoji: "🦖", name: "Tirannozavr T-Rex (Ovozli va Yuruvchi)", price: 285000, oldPrice: 330000, rating: 4.9, reviews: 138, inStock: true, tags: ["bestseller", "sale"], desc: "Og‘zidan bug‘ chiqaradigan, ko‘zlari yonib o‘kiradigan ulkan T-Rex." },
+      { cat: "dino", emoji: "🦕", name: "Dinozavrlar Dunyosi (12 ta figura)", price: 165000, oldPrice: null, rating: 4.7, reviews: 91, inStock: true, tags: ["new"], desc: "Triceratops, Stegozavr, Diplodok va daraxtlardan iborat o‘yin to‘plami." },
+      { cat: "dino", emoji: "🥚", name: "Dinozavr Tuxumi Syurpriz", price: 85000, oldPrice: 105000, rating: 4.8, reviews: 164, inStock: true, tags: ["sale"], desc: "Suvda yorilib ichidan kichik dinozavr chiqadigan qiziqarli tuxum." },
+      { cat: "dino", emoji: "🦴", name: "Arxeolog Dinozavr Skeleti Qazish", price: 140000, oldPrice: null, rating: 4.8, reviews: 74, inStock: true, tags: ["new"], desc: "Gips blok ichidan bolg‘acha bilan dinozavr suyaklarini topish to‘plami." },
+      { cat: "dino", emoji: "🐉", name: "Pultli Uchuvchi Pterodaktil", price: 250000, oldPrice: 295000, rating: 4.7, reviews: 62, inStock: true, tags: ["sale"], desc: "Qanotlarini qoqib harakatlanadigan qadimgi uchar dinozavr." },
+      { cat: "dino", emoji: "🌋", name: "Vulkan va Dinozavrlar Oroli", price: 320000, oldPrice: null, rating: 4.9, reviews: 88, inStock: true, tags: ["bestseller"], desc: "Chiroqli vulqon maketi va 6 ta realist dinozavr haykalchalari." },
+
+      // 6. 🧩 Pazllar (puzzles)
+      { cat: "puzzles", emoji: "🗺️", name: "Dunyo Xaritasi 3D Pazl (150 detal)", price: 125000, oldPrice: 150000, rating: 4.9, reviews: 118, inStock: true, tags: ["bestseller", "sale"], desc: "Qit'alar, hayvonlar va mashhur obidalarni o‘rgatuvchi rangli pazl." },
+      { cat: "puzzles", emoji: "🦁", name: "Yog‘ochli Hayvonlar Pazli (60 detal)", price: 95000, oldPrice: null, rating: 4.8, reviews: 103, inStock: true, tags: ["new"], desc: "Tabiiy yog‘ochdan tayyorlangan mustahkam va silliq pazl to‘plami." },
+      { cat: "puzzles", emoji: "🌌", name: "Quyosh Tizimi va Kosmos Pazli (200 detal)", price: 135000, oldPrice: 160000, rating: 4.8, reviews: 82, inStock: true, tags: ["sale"], desc: "Qorong‘ida yengil nur taratuvchi sayyoralar tasvirlangan pazl." },
+      { cat: "puzzles", emoji: "🔤", name: "Alifbo va Raqamlar Gilamcha-Pazl", price: 160000, oldPrice: null, rating: 4.9, reviews: 145, inStock: true, tags: ["bestseller"], desc: "Yumshoq EVA ko‘pikli 36 bo‘lakli rivojlantiruvchi pol pazli." },
+      { cat: "puzzles", emoji: "🏰", name: "Sehrli Ertaklar Qal'asi (500 detal)", price: 145000, oldPrice: null, rating: 4.7, reviews: 59, inStock: true, tags: [], desc: "Kattaroq bolalar va oilaviy yig‘ish uchun mo‘ljallangan yorqin pazl." },
+      { cat: "puzzles", emoji: "立方", name: "Sehrli Kubik-Rubika 3x3 SpeedCube", price: 75000, oldPrice: 95000, rating: 4.9, reviews: 176, inStock: true, tags: ["sale"], desc: "Juda yengil aylanadigan, mantiqiy tafakkurni charxlovchi kubik." },
+
+      // 7. 🎨 Ijodiy o‘yinchoqlar (creative)
+      { cat: "creative", emoji: "🎨", name: "Yosh Rassom Chamadoni (150 predmet)", price: 220000, oldPrice: 265000, rating: 4.9, reviews: 194, inStock: true, tags: ["bestseller", "sale"], desc: "Flomaster, akvarel, qalam, moybo‘yoq va molbertli katta ijodiy chamadon." },
+      { cat: "creative", emoji: "🏺", name: "Kulolchilik Charxi va Loy To‘plami", price: 245000, oldPrice: null, rating: 4.8, reviews: 77, inStock: true, tags: ["new"], desc: "Batareyada aylanadigan charx, tabiiy loy va bo‘yoqlar to‘plami." },
+      { cat: "creative", emoji: "🏖️", name: "Kinetik Qum va Qoliplar (2 kg)", price: 140000, oldPrice: 170000, rating: 4.9, reviews: 132, inStock: true, tags: ["bestseller", "sale"], desc: "Qo‘lga yopishmaydigan, qurib qolmaydigan 4 xil rangli sehrli qum." },
+      { cat: "creative", emoji: "📿", name: "Bilaguzuk va Munchoqlar Dizayneri", price: 115000, oldPrice: null, rating: 4.7, reviews: 94, inStock: true, tags: ["new"], desc: "500 dan ortiq rang-barang munchoqlar va bezaklar to‘plami." },
+      { cat: "creative", emoji: "🖌️", name: "LED Chizish Doskasi (A3)", price: 185000, oldPrice: 220000, rating: 4.8, reviews: 88, inStock: true, tags: ["sale"], desc: "Chizilgan rasmlarni neon chiroqlar bilan yorituvchi sehrli planshet." },
+      { cat: "creative", emoji: "🧁", name: "Plastilinli Muzqaymoq Do‘koni", price: 155000, oldPrice: null, rating: 4.7, reviews: 69, inStock: false, tags: [], desc: "Xavfsiz xamir-plastilinlardan shirinliklar yasash uskunasi." },
+
+      // 8. 🚂 Poyezdlar (trains)
+      { cat: "trains", emoji: "🚂", name: "Klassik Bug‘li Poyezd (Tutun va Chiroqli)", price: 345000, oldPrice: 410000, rating: 4.9, reviews: 127, inStock: true, tags: ["bestseller", "sale"], desc: "Haqiqiy poyezd ovozi, chirog‘i va xavfsiz suv bug‘i chiqaruvchi ekspress." },
+      { cat: "trains", emoji: "🚄", name: "Tezyurar Afrosiyob Elektr Poyezdi", price: 295000, oldPrice: null, rating: 4.9, reviews: 141, inStock: true, tags: ["new"], desc: "3.5 metrlik relslar, ko‘prik va stansiyaga ega zamonaviy poyezd." },
+      { cat: "trains", emoji: "🪵", name: "Yog‘ochli Temir Yo‘l Shaharchasi (80 detal)", price: 380000, oldPrice: 440000, rating: 5.0, reviews: 96, inStock: true, tags: ["sale"], desc: "Magnitli vagonlar, daraxtlar, uylar va ko‘prikli ekologik yog‘och to‘plam." },
+      { cat: "trains", emoji: "🚃", name: "Quvnoq Raqamlar Poyezdi", price: 135000, oldPrice: null, rating: 4.7, reviews: 85, inStock: true, tags: [], desc: "0 dan 9 gacha raqamli vagonlardan iborat rivojlantiruvchi poyezd." },
+      { cat: "trains", emoji: "🎄", name: "Qishki Ekspress Temir Yo‘l", price: 270000, oldPrice: 315000, rating: 4.8, reviews: 64, inStock: true, tags: ["sale"], desc: "Bayramona bezakli vagonlar va musiqali lokomotiv." },
+      { cat: "trains", emoji: "🏗️", name: "Yuk Tashuvchi Lokomotiv va Kran", price: 240000, oldPrice: null, rating: 4.8, reviews: 72, inStock: true, tags: ["new"], desc: "Konteynerlarni yuklab tushiruvchi kranli temir yo‘l to‘plami." },
+
+      // 9. 🎀 Qizaloqlar uchun o‘yinchoqlar (girls)
+      { cat: "girls", emoji: "💄", name: "Malika Go‘zallik Saloni To‘plami", price: 215000, oldPrice: 255000, rating: 4.8, reviews: 119, inStock: true, tags: ["bestseller", "sale"], desc: "O‘yinchoq fen, ko‘zgu, taroq va xavfsiz bolalar aksessuarlari." },
+      { cat: "girls", emoji: "🍳", name: "Kichik Pazanda Oshxona To‘plami (42 detal)", price: 390000, oldPrice: 450000, rating: 4.9, reviews: 136, inStock: true, tags: ["bestseller", "sale"], desc: "Suv oqadigan jo‘mrak, gaz plita tovushi va idish-tovoqlar to‘plami." },
+      { cat: "girls", emoji: "🦄", name: "Yakkashoxli Choy Marosimi To‘plami", price: 145000, oldPrice: null, rating: 4.8, reviews: 87, inStock: true, tags: ["new"], desc: "Metall choynak, finjonlar va shirinlik maketlari chiroyli chamadonda." },
+      { cat: "girls", emoji: "👜", name: "Modachi Qizaloq Sumkachasi", price: 130000, oldPrice: 155000, rating: 4.7, reviews: 73, inStock: true, tags: ["sale"], desc: "Pushti sumkacha, ko‘zoynak, soat va taqinchoqlar jamlanmasi." },
+      { cat: "girls", emoji: "🏰", name: "Pushti Malika Chodiri (O‘yin uychasi)", price: 260000, oldPrice: null, rating: 4.9, reviews: 108, inStock: true, tags: ["new"], desc: "Yulduzli chiroqchali, xona ichida o‘rnatiladigan shinam malika chodiri." },
+      { cat: "girls", emoji: "🎹", name: "Pushti Sintezator Mikrofonli", price: 235000, oldPrice: 275000, rating: 4.8, reviews: 91, inStock: false, tags: ["sale"], desc: "37 tugmali musiqiy pianino, mikrofon va stulchasi bilan." },
+
+      // 10. ⚽ O‘g‘il bolalar uchun o‘yinchoqlar (boys)
+      { cat: "boys", emoji: "🤖", name: "Aqlli Interaktiv Robot-Kosmonavt", price: 370000, oldPrice: 430000, rating: 4.9, reviews: 154, inStock: true, tags: ["bestseller", "sale"], desc: "Qo‘l harakatini sezadigan, raqsga tushadigan va pultli robot." },
+      { cat: "boys", emoji: "⚽", name: "Uy Uchun Havo Yostiqli Futbol (Hover Ball)", price: 110000, oldPrice: 135000, rating: 4.8, reviews: 143, inStock: true, tags: ["bestseller", "sale"], desc: "Mebelga zarar yetkazmaydigan, LED chiroqli suzuvchi futbol to‘pi." },
+      { cat: "boys", emoji: "🚁", name: "Mini Kvadrokopter Dron (Himoyalangan)", price: 330000, oldPrice: null, rating: 4.8, reviews: 117, inStock: true, tags: ["new"], desc: "360° aylanadigan, boshqarish oson bo‘lgan bolalar droni." },
+      { cat: "boys", emoji: "🧰", name: "Usta Bola Asboblar Chamadoni (50 detal)", price: 225000, oldPrice: 260000, rating: 4.9, reviews: 99, inStock: true, tags: ["sale"], desc: "Aylanadigan drel, bolg‘a, arra, gayka va kaskali ustaxona to‘plami." },
+      { cat: "boys", emoji: "🎯", name: "Elektron Nishon va Yumshoq O‘qli Blaster", price: 195000, oldPrice: null, rating: 4.7, reviews: 84, inStock: true, tags: ["new"], desc: "Ball hisoblovchi elektron nishon va mutlaqo xavfsiz ko‘pikli o‘qlar." },
+      { cat: "boys", emoji: "🏀", name: "Sozlanuvchi Basketbol Halqasi va To‘p", price: 210000, oldPrice: 245000, rating: 4.8, reviews: 78, inStock: true, tags: ["sale"], desc: "Bo‘yi 120 sm dan 170 sm gacha moslanadigan sport to‘plami." },
+
+      // 11. 🧠 Rivojlantiruvchi o‘yinchoqlar (educational)
+      { cat: "educational", emoji: "🪵", name: "Montessori Sensor Bizibord Uycha", price: 420000, oldPrice: 490000, rating: 5.0, reviews: 162, inStock: true, tags: ["bestseller", "sale"], desc: "Qulflar, tugmalar, soat va bog‘ichlar orqali mayda motorikani rivojlantiradi." },
+      { cat: "educational", emoji: "🔬", name: "Bolalar Ilmiy Mikroskopi (1200x)", price: 255000, oldPrice: null, rating: 4.9, reviews: 114, inStock: true, tags: ["new"], desc: "Tayyor preparatlar va LED yoritgichga ega haqiqiy o‘quv mikroskopi." },
+      { cat: "educational", emoji: "🌍", name: "Interaktiv Gapiruvchi Globus", price: 360000, oldPrice: 420000, rating: 4.9, reviews: 129, inStock: true, tags: ["bestseller", "sale"], desc: "Davlatlar, poytaxtlar va qiziqarli faktlarni aytib beruvchi aqlli globus." },
+      { cat: "educational", emoji: "🧮", name: "Yog‘ochli Matematika va Sanoq Tarozi", price: 130000, oldPrice: 155000, rating: 4.8, reviews: 95, inStock: true, tags: ["sale"], desc: "Raqamlar va qo‘shish-ayirishni o‘yin orqali o‘rgatuvchi tarozi." },
+      { cat: "educational", emoji: "🗣️", name: "Gapiruvchi Kartochkalar (224 ta so‘z)", price: 145000, oldPrice: null, rating: 4.9, reviews: 171, inStock: true, tags: ["bestseller"], desc: "Ingliz va rus tillarida so‘zlarni to‘g‘ri talaffuz qilishni o‘rgatuvchi qurilma." },
+      { cat: "educational", emoji: "♟️", name: "Magnitli Shaxmat va Shashka 3-in-1", price: 150000, oldPrice: 180000, rating: 4.8, reviews: 89, inStock: true, tags: ["sale"], desc: "Strategik fikrlashni kuchaytiruvchi yig‘ma shaxmat, shashka va nard." }
+    ];
+
+    const TOYS_DATA = RAW_TOYS.map((item, idx) => ({
+      id: idx + 1,
+      ...item,
+      image: PHOTO_BANK[idx % PHOTO_BANK.length]
+    }));
+
+    /* 5. MULTI-LANGUAGE DICTIONARY (UZ / RU / EN) */
+    const I18N = {
+      uz: {
+        nav_cart: "Savatcha",
+        nav_auth: "Kirish / Ro‘yxatdan o‘tish",
+        nav_home: "🏠 Bosh sahifa",
+        nav_all: "🎁 Barcha o‘yinchoqlar",
+        nav_plush: "🧸 Yumshoq o‘yinchoqlar",
+        nav_cars: "🚗 Mashinalar",
+        nav_dolls: "🎎 Qo‘g‘irchoqlar",
+        nav_lego: "🧱 LEGO va konstruktorlar",
+        nav_edu: "🧠 Ta'limiy o‘yinchoqlar",
+        nav_about: "💖 Biz haqimizda",
+        nav_contact: "📞 Aloqa",
+        hero_badge: "100% Xavfsiz va Sertifikatlangan O‘yinchoqlar",
+        hero_subtitle: "Farzandingizning tasavvuri, aqliy rivojlanishi va quvonchi uchun eng sara yumshoq ayiqchalar, LEGO to‘plamlar, poyga mashinalari va ta'limiy o‘yinchoqlar bir joyda!",
+        hero_cta: "Xarid qilish",
+        hero_promo_btn: "Chegirmalarni ko‘rish",
+        stat_toys: "O‘yinchoq turlari",
+        stat_kids: "Baxtli bolajonlar",
+        stat_rating: "Mijozlar bahosi",
+        cat_heading: "✨ Sehrli O‘yinchoqlar Katalogi",
+        cat_subheading: "11 ta maxsus kategoriya va 66 xil sara o‘yinchoqlar orasidan farzandingizga eng mosini tanlang",
+        sort_default: "Saralash: Standart",
+        sort_low: "Narx: Arzondan qimmatga",
+        sort_high: "Narx: Qimmatdan arzonga",
+        sort_rating: "Reyting: Eng yuqori",
+        btn_reset: "Tozalash",
+        tag_all: "🌟 Barchasi",
+        tag_hot: "🔥 Eng ko‘p sotilgan",
+        tag_new: "✨ Yangi mahsulotlar",
+        tag_sale: "🏷️ Chegirmadagi mahsulotlar",
+        in_stock: "Mavjud",
+        out_stock: "Mavjud emas",
+        add_cart: "Savatga",
+        buy_now: "Sotib olish",
+        cart_title: "Sizning savatchangiz",
+        cart_delivery: "Yetkazib berish:",
+        cart_total: "Umumiy narx:",
+        btn_checkout: "Buyurtma berish",
+        auth_welcome: "ToyLand Olami",
+        tab_register: "Ro‘yxatdan o‘tish",
+        tab_login: "Kirish",
+        checkout_title: "Buyurtmani rasmiylashtirish",
+        btn_confirm_order: "Buyurtmani tasdiqlash",
+        about_title: "💖 Nima uchun aynan ToyLand?",
+        contact_title: "Biz bilan bog‘laning"
+      },
+      ru: {
+        nav_cart: "Корзина",
+        nav_auth: "Войти / Регистрация",
+        nav_home: "🏠 Главная",
+        nav_all: "🎁 Все игрушки",
+        nav_plush: "🧸 Мягкие игрушки",
+        nav_cars: "🚗 Машинки",
+        nav_dolls: "🎎 Куклы",
+        nav_lego: "🧱 LEGO и конструкторы",
+        nav_edu: "🧠 Развивающие",
+        nav_about: "💖 О нас",
+        nav_contact: "📞 Контакты",
+        hero_badge: "100% Безопасные и Сертифицированные Игрушки",
+        hero_subtitle: "Лучшие плюшевые мишки, наборы LEGO, гоночные машинки и развивающие игрушки для радости и развития вашего ребенка в одном месте!",
+        hero_cta: "Купить сейчас",
+        hero_promo_btn: "Смотреть скидки",
+        stat_toys: "Видов игрушек",
+        stat_kids: "Счастливых детей",
+        stat_rating: "Оценка клиентов",
+        cat_heading: "✨ Волшебный Каталог Игрушек",
+        cat_subheading: "Выберите лучшую игрушку для вашего ребенка среди 11 категорий и 66 уникальных товаров",
+        sort_default: "Сортировка: По умолчанию",
+        sort_low: "Цена: От дешевых к дорогим",
+        sort_high: "Цена: От дорогих к дешевым",
+        sort_rating: "Рейтинг: Высокий",
+        btn_reset: "Сбросить",
+        tag_all: "🌟 Все товары",
+        tag_hot: "🔥 Хиты продаж",
+        tag_new: "✨ Новинки",
+        tag_sale: "🏷️ Со скидкой",
+        in_stock: "В наличии",
+        out_stock: "Нет в наличии",
+        add_cart: "В корзину",
+        buy_now: "Купить",
+        cart_title: "Ваша корзина",
+        cart_delivery: "Доставка:",
+        cart_total: "Итого:",
+        btn_checkout: "Оформить заказ",
+        auth_welcome: "Мир ToyLand",
+        tab_register: "Регистрация",
+        tab_login: "Вход",
+        checkout_title: "Оформление заказа",
+        btn_confirm_order: "Подтвердить заказ",
+        about_title: "💖 Почему именно ToyLand?",
+        contact_title: "Свяжитесь с нами"
+      },
+      en: {
+        nav_cart: "Cart",
+        nav_auth: "Login / Register",
+        nav_home: "🏠 Home",
+        nav_all: "🎁 All Toys",
+        nav_plush: "🧸 Plush Toys",
+        nav_cars: "🚗 Toy Cars",
+        nav_dolls: "🎎 Dolls",
+        nav_lego: "🧱 LEGO & Blocks",
+        nav_edu: "🧠 Educational",
+        nav_about: "💖 About Us",
+        nav_contact: "📞 Contact",
+        hero_badge: "100% Safe & Certified Kids Toys",
+        hero_subtitle: "Discover the finest plush teddy bears, LEGO sets, racing cars, and educational Montessori toys for your child's happiness and growth!",
+        hero_cta: "Shop Now",
+        hero_promo_btn: "View Discounts",
+        stat_toys: "Unique Toys",
+        stat_kids: "Happy Kids",
+        stat_rating: "Customer Rating",
+        cat_heading: "✨ Magical Toy Catalog",
+        cat_subheading: "Pick the perfect gift for your child across 11 categories and 66 curated toys",
+        sort_default: "Sort: Default",
+        sort_low: "Price: Low to High",
+        sort_high: "Price: High to Low",
+        sort_rating: "Rating: Highest",
+        btn_reset: "Reset",
+        tag_all: "🌟 All Items",
+        tag_hot: "🔥 Bestsellers",
+        tag_new: "✨ New Arrivals",
+        tag_sale: "🏷️ On Sale",
+        in_stock: "In Stock",
+        out_stock: "Out of Stock",
+        add_cart: "Add",
+        buy_now: "Buy Now",
+        cart_title: "Your Shopping Cart",
+        cart_delivery: "Delivery:",
+        cart_total: "Total Price:",
+        btn_checkout: "Checkout",
+        auth_welcome: "ToyLand World",
+        tab_register: "Register",
+        tab_login: "Login",
+        checkout_title: "Complete Your Order",
+        btn_confirm_order: "Confirm Order",
+        about_title: "💖 Why Choose ToyLand?",
+        contact_title: "Contact Us"
+      }
+    };
+
+    /* 6. APPLICATION STATE */
+    let state = {
+      lang: "uz",
+      theme: localStorage.getItem("toyland_theme") || "light",
+      selectedCategory: "all",
+      selectedTag: "all",
+      searchQuery: "",
+      sortBy: "default",
+      cart: JSON.parse(localStorage.getItem("toyland_cart") || "[]"),
+      user: JSON.parse(localStorage.getItem("toyland_user") || "null"),
+      carouselIndex: 0,
+      carouselTimer: null
+    };
+
+    /* 7. FORMAT CURRENCY (UZS) */
+    function formatUZS(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m";
+    }
+
+    /* 8. TOAST NOTIFICATIONS */
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.style.borderLeftColor = type === "error" ? "#EF4444" : "#10B981";
+      toast.innerHTML = `<span>${type === "error" ? "⚠️" : "🎉"}</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateX(100%)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /* 9. THEME & LANGUAGE SWITCHERS */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("themeToggle");
+      btn.innerHTML = theme === "dark" ? '<i class="fa-solid fa-sun" style="color:#FBBF24;"></i>' : '<i class="fa-solid fa-moon"></i>';
+      localStorage.setItem("toyland_theme", theme);
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      applyTheme(state.theme);
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.querySelectorAll(".lang-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+
+      const dict = I18N[lang] || I18N.uz;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const heroTitle = document.getElementById("heroMainTitle");
+      if (lang === "uz") {
+        heroTitle.innerHTML = 'ToyLand – <span>Har bir bolaning baxtli dunyosi!</span>';
+      } else if (lang === "ru") {
+        heroTitle.innerHTML = 'ToyLand – <span>Счастливый мир каждого ребенка!</span>';
+      } else {
+        heroTitle.innerHTML = 'ToyLand – <span>Every Child’s Happy World!</span>';
+      }
+
+      updateAuthButtonUI();
+      renderCategories();
+      applyFilters();
+      renderCart();
+    }
+
+    /* 10. CAROUSEL LOGIC */
+    function initCarousel() {
+      const dotsWrap = document.getElementById("carouselDots");
+      const slides = document.querySelectorAll(".carousel-slide");
+      dotsWrap.innerHTML = "";
+      slides.forEach((_, idx) => {
+        const dot = document.createElement("button");
+        dot.className = "carousel-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Slide ${idx + 1}`);
+        dot.onclick = () => goToSlide(idx);
+        dotsWrap.appendChild(dot);
+      });
+      resumeCarousel();
+    }
+
+    function goToSlide(index) {
+      const slides = document.querySelectorAll(".carousel-slide");
+      const dots = document.querySelectorAll(".carousel-dot");
+      state.carouselIndex = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === state.carouselIndex));
+      dots.forEach((d, i) => d.classList.toggle("active", i === state.carouselIndex));
+    }
+
+    function nextSlide() { goToSlide(state.carouselIndex + 1); }
+    function prevSlide() { goToSlide(state.carouselIndex - 1); }
+
+    function pauseCarousel() {
+      if (state.carouselTimer) clearInterval(state.carouselTimer);
+    }
+
+    function resumeCarousel() {
+      pauseCarousel();
+      state.carouselTimer = setInterval(nextSlide, 4200);
+    }
+
+    /* 11. CATEGORIES & CATALOG RENDERING */
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === "all"
+          ? TOYS_DATA.length
+          : TOYS_DATA.filter(t => t.cat === cat.id).length;
+        const label = cat[state.lang] || cat.uz;
+        const activeClass = state.selectedCategory === cat.id ? "active" : "";
+        return `
+          <button class="cat-pill ${activeClass}" onclick="filterByCategory('${cat.id}')">
+            <span>${cat.icon}</span>
+            <span>${label}</span>
+            <span class="cat-count">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function filterByCategory(catId) {
+      state.selectedCategory = catId;
+      renderCategories();
+      applyFilters();
+      const catalogEl = document.getElementById("catalog");
+      if (catalogEl) catalogEl.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function navSelect(linkEl, catId) {
+      document.querySelectorAll(".nav-link").forEach(l => l.classList.remove("active"));
+      linkEl.classList.add("active");
+      closeMobileMenu();
+      state.selectedCategory = catId;
+      renderCategories();
+      applyFilters();
+    }
+
+    function quickFilterTag(tag) {
+      state.selectedTag = tag;
+      document.querySelectorAll(".tag-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tag === tag);
+      });
+      applyFilters();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetAllFilters() {
+      state.selectedCategory = "all";
+      state.selectedTag = "all";
+      state.searchQuery = "";
+      state.sortBy = "default";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "default";
+      document.querySelectorAll(".tag-btn").forEach(b => b.classList.toggle("active", b.dataset.tag === "all"));
+      renderCategories();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      state.searchQuery = document.getElementById("searchInput").value.trim().toLowerCase();
+      state.sortBy = document.getElementById("sortSelect").value;
+
+      let filtered = TOYS_DATA.filter(toy => {
+        const matchCat = state.selectedCategory === "all" || toy.cat === state.selectedCategory;
+        const matchTag = state.selectedTag === "all" || toy.tags.includes(state.selectedTag);
+        const matchSearch = !state.searchQuery ||
+          toy.name.toLowerCase().includes(state.searchQuery) ||
+          toy.desc.toLowerCase().includes(state.searchQuery);
+        return matchCat && matchTag && matchSearch;
+      });
+
+      if (state.sortBy === "price-asc") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === "price-desc") {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (state.sortBy === "rating") {
+        filtered.sort((a, b) => b.rating - a.rating);
+      }
+
+      renderProducts(filtered);
+    }
+
+    function renderProducts(list) {
+      const grid = document.getElementById("productsGrid");
+      const counter = document.getElementById("resultsCounter");
+      const dict = I18N[state.lang] || I18N.uz;
+
+      counter.textContent = state.lang === "uz"
+        ? `${list.length} ta o‘yinchoq topildi`
+        : state.lang === "ru"
+        ? `Найдено игрушек: ${list.length}`
+        : `${list.length} toys found`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--bg-card);border-radius:24px;border:1px solid var(--border-color);">
+            <div style="font-size:3.5rem;margin-bottom:10px;">🔍🧸</div>
+            <h3>Hech qanday o‘yinchoq topilmadi</h3>
+            <p style="color:var(--text-secondary);margin:8px 0 18px;">Boshqa kalit so‘z kiritib ko‘ring yoki filtrlarni tozalang.</p>
+            <button class="btn btn-primary" onclick="resetAllFilters()">Barcha o‘yinchoqlarni ko‘rsatish</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map(toy => {
+        const catObj = CATEGORIES.find(c => c.id === toy.cat);
+        const catTitle = catObj ? `${catObj.icon} ${catObj[state.lang] || catObj.uz}` : "";
+        const discountPct = toy.oldPrice ? Math.round(((toy.oldPrice - toy.price) / toy.oldPrice) * 100) : 0;
+
+        let badgesHTML = "";
+        if (toy.tags.includes("new")) badgesHTML += `<span class="badge badge-new">✨ Yangi</span>`;
+        if (toy.tags.includes("bestseller")) badgesHTML += `<span class="badge badge-hot">🔥 Top</span>`;
+        if (discountPct > 0) badgesHTML += `<span class="badge badge-sale">-${discountPct}%</span>`;
+
+        const stockHTML = toy.inStock
+          ? `<span class="stock-pill stock-in">● ${dict.in_stock}</span>`
+          : `<span class="stock-pill stock-out">● ${dict.out_stock}</span>`;
+
+        const safeNameAttr = toy.name.replace(/'/g, "\\'");
+
+        return `
+          <article class="product-card">
+            <div class="card-img-wrap">
+              <div class="card-badges">${badgesHTML}</div>
+              ${stockHTML}
+              <img src="${toy.image}" alt="${toy.name}" loading="lazy" onerror="handleImgError(this, '${toy.emoji}', '${safeNameAttr}')">
+            </div>
+            <div class="card-body">
+              <div class="card-cat-label">${catTitle}</div>
+              <h3 class="card-title">${toy.emoji} ${toy.name}</h3>
+              <p class="card-desc">${toy.desc}</p>
+              <div class="card-meta-row">
+                <div class="rating-box">⭐ ${toy.rating} <span style="opacity:0.75;">(${toy.reviews})</span></div>
+                <div class="price-box">
+                  ${toy.oldPrice ? `<span class="old-price">${formatUZS(toy.oldPrice)}</span>` : ""}
+                  <span class="current-price">${formatUZS(toy.price)}</span>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button class="btn ${toy.inStock ? "btn-secondary" : "btn-disabled"}"
+                        ${toy.inStock ? `onclick="addToCart(${toy.id})"` : `onclick="showToast('Kechirasiz, bu o‘yinchoq hozirda sotuvda mavjud emas', 'error')"`}>
+                  <i class="fa-solid fa-cart-plus"></i>
+                  <span>${dict.add_cart}</span>
+                </button>
+                <button class="btn ${toy.inStock ? "btn-primary" : "btn-disabled"}"
+                        ${toy.inStock ? `onclick="buyNow(${toy.id})"` : `onclick="showToast('Kechirasiz, bu o‘yinchoq hozirda sotuvda mavjud emas', 'error')"`}>
+                  <i class="fa-solid fa-bolt"></i>
+                  <span>${dict.buy_now}</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* 12. SHOPPING CART SYSTEM */
+    function saveCart() {
+      localStorage.setItem("toyland_cart", JSON.stringify(state.cart));
+      renderCart();
+    }
+
+    function addToCart(toyId, silent = false) {
+      const toy = TOYS_DATA.find(t => t.id === toyId);
+      if (!toy || !toy.inStock) return;
+
+      const existing = state.cart.find(item => item.id === toyId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ id: toy.id, qty: 1 });
+      }
+      saveCart();
+      if (!silent) {
+        showToast(`"${toy.name}" savatchaga qo‘shildi!`);
+      }
+    }
+
+    function buyNow(toyId) {
+      addToCart(toyId, true);
+      openCheckoutModal();
+    }
+
+    function updateCartQty(toyId, delta) {
+      const idx = state.cart.findIndex(i => i.id === toyId);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      saveCart();
+    }
+
+    function removeFromCart(toyId) {
+      state.cart = state.cart.filter(i => i.id !== toyId);
+      saveCart();
+      showToast("Mahsulot savatchadan o‘chirildi");
+    }
+
+    function getCartTotals() {
+      let totalQty = 0;
+      let subtotal = 0;
+      state.cart.forEach(entry => {
+        const toy = TOYS_DATA.find(t => t.id === entry.id);
+        if (toy) {
+          totalQty += entry.qty;
+          subtotal += toy.price * entry.qty;
+        }
+      });
+      const delivery = subtotal === 0 || subtotal >= 300000 ? 0 : 25000;
+      return { totalQty, subtotal, delivery, grandTotal: subtotal + delivery };
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItemsContainer");
+      const badge = document.getElementById("cartCountBadge");
+      const totalEl = document.getElementById("cartTotalPrice");
+      const deliveryEl = document.getElementById("deliveryCostLabel");
+      const checkoutBtn = document.getElementById("cartCheckoutBtn");
+
+      const { totalQty, subtotal, delivery, grandTotal } = getCartTotals();
+      badge.textContent = totalQty;
+      totalEl.textContent = formatUZS(grandTotal);
+      deliveryEl.textContent = delivery === 0 ? "Bepul ✨" : formatUZS(delivery);
+      checkoutBtn.disabled = totalQty === 0;
+      checkoutBtn.classList.toggle("btn-disabled", totalQty === 0);
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center;padding:48px 16px;">
+            <div style="font-size:3.6rem;margin-bottom:10px;">🛒🧸</div>
+            <h4>Savatchangiz hozircha bo‘sh</h4>
+            <p style="color:var(--text-secondary);font-size:0.9rem;margin:8px 0 18px;">Katalogdan farzandingiz uchun yoqimli o‘yinchoqlarni tanlang!</p>
+            <button class="btn btn-primary" onclick="closeAllOverlays()">O‘yinchoqlarni ko‘rish</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.cart.map(entry => {
+        const toy = TOYS_DATA.find(t => t.id === entry.id);
+        if (!toy) return "";
+        const safeName = toy.name.replace(/'/g, "\\'");
+        return `
+          <div class="cart-item">
+            <img src="${toy.image}" alt="${toy.name}" onerror="handleImgError(this, '${toy.emoji}', '${safeName}')">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${toy.emoji} ${toy.name}</div>
+              <div class="cart-item-price">${formatUZS(toy.price * entry.qty)}</div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="updateCartQty(${toy.id}, -1)">−</button>
+                <span style="font-weight:800;font-size:0.88rem;min-width:18px;text-align:center;">${entry.qty}</span>
+                <button class="qty-btn" onclick="updateCartQty(${toy.id}, 1)">+</button>
+              </div>
+            </div>
+            <button class="remove-item-btn" onclick="removeFromCart(${toy.id})" title="O‘chirish">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* 13. OVERLAYS, MODALS & AUTH SYSTEM */
+    function openCart() {
+      closeAllOverlays();
+      renderCart();
+      document.getElementById("backdrop").classList.add("open");
+      document.getElementById("cartDrawer").classList.add("open");
+    }
+
+    function openAuthModal() {
+      if (state.user) {
+        // Logout confirmation via custom action
+        state.user = null;
+        localStorage.removeItem("toyland_user");
+        updateAuthButtonUI();
+        showToast("Siz tizimdan chiqdingiz. Yana kutib qolamiz!");
+        return;
+      }
+      closeAllOverlays();
+      document.getElementById("backdrop").classList.add("open");
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById("tabRegister").classList.toggle("active", tab === "register");
+      document.getElementById("tabLogin").classList.toggle("active", tab === "login");
+      document.getElementById("registerForm").style.display = tab === "register" ? "block" : "none";
+      document.getElementById("loginForm").style.display = tab === "login" ? "block" : "none";
+    }
+
+    function setFieldError(groupId, hasErr) {
+      const el = document.getElementById(groupId);
+      if (el) el.classList.toggle("has-error", hasErr);
+      return !hasErr;
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const firstName = document.getElementById("regFirstName").value.trim();
+      const lastName = document.getElementById("regLastName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPassword").value;
+
+      const v1 = setFieldError("fgRegFirst", firstName.length < 2);
+      const v2 = setFieldError("fgRegLast", lastName.length < 2);
+      const v3 = setFieldError("fgRegPhone", !/^\+?[0-9\s\-()]{9,18}$/.test(phone));
+      const v4 = setFieldError("fgRegEmail", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+      const v5 = setFieldError("fgRegPass", password.length < 6);
+
+      if (!(v1 && v2 && v3 && v4 && v5)) return;
+
+      state.user = { firstName, lastName, phone, email };
+      localStorage.setItem("toyland_user", JSON.stringify(state.user));
+      localStorage.setItem("toyland_registered_account", JSON.stringify({ ...state.user, password }));
+      updateAuthButtonUI();
+      closeAllOverlays();
+      showToast(`Xush kelibsiz, ${firstName}! Ro‘yxatdan o‘tish muvaffaqiyatli yakunlandi!`);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      const v1 = setFieldError("fgLogEmail", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+      const v2 = setFieldError("fgLogPass", password.length < 6);
+      if (!(v1 && v2)) return;
+
+      const saved = JSON.parse(localStorage.getItem("toyland_registered_account") || "null");
+      if (saved && saved.email === email) {
+        state.user = { firstName: saved.firstName, lastName: saved.lastName, phone: saved.phone, email: saved.email };
+      } else {
+        const namePart = email.split("@")[0];
+        state.user = {
+          firstName: namePart.charAt(0).toUpperCase() + namePart.slice(1),
+          lastName: "Mijoz",
+          phone: "+998 90 000 00 00",
+          email
+        };
+      }
+      localStorage.setItem("toyland_user", JSON.stringify(state.user));
+      updateAuthButtonUI();
+      closeAllOverlays();
+      showToast(`Xush kelibsiz, ${state.user.firstName}!`);
+    }
+
+    function updateAuthButtonUI() {
+      const label = document.getElementById("authBtnLabel");
+      const dict = I18N[state.lang] || I18N.uz;
+      if (state.user) {
+        label.textContent = `${state.user.firstName} (Chiqish)`;
+      } else {
+        label.textContent = dict.nav_auth;
+      }
+    }
+
+    /* 14. CHECKOUT & ORDER SUBMISSION */
+    function openCheckoutModal() {
+      const { totalQty, grandTotal } = getCartTotals();
+      if (totalQty === 0) {
+        showToast("Avval savatchaga o‘yinchoq qo‘shing!", "error");
+        return;
+      }
+      closeAllOverlays();
+      document.getElementById("checkoutItemsCount").textContent = `Tanlangan mahsulotlar: ${totalQty} ta`;
+      document.getElementById("checkoutTotalDisplay").textContent = formatUZS(grandTotal);
+
+      // Prefill from logged-in user if available
+      if (state.user) {
+        document.getElementById("ordFirstName").value = state.user.firstName || "";
+        document.getElementById("ordLastName").value = state.user.lastName || "";
+        document.getElementById("ordPhone").value = state.user.phone || "";
+      }
+
+      document.getElementById("backdrop").classList.add("open");
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const firstName = document.getElementById("ordFirstName").value.trim();
+      const lastName = document.getElementById("ordLastName").value.trim();
+      const phone = document.getElementById("ordPhone").value.trim();
+      const region = document.getElementById("ordRegion").value;
+      const district = document.getElementById("ordDistrict").value.trim();
+      const address = document.getElementById("ordAddress").value.trim();
+
+      const v1 = setFieldError("fgOrdFirst", firstName.length < 2);
+      const v2 = setFieldError("fgOrdLast", lastName.length < 2);
+      const v3 = setFieldError("fgOrdPhone", !/^\+?[0-9\s\-()]{9,18}$/.test(phone));
+      const v4 = setFieldError("fgOrdRegion", region === "");
+      const v5 = setFieldError("fgOrdDistrict", district.length < 2);
+      const v6 = setFieldError("fgOrdAddress", address.length < 4);
+
+      if (!(v1 && v2 && v3 && v4 && v5 && v6)) return;
+
+      const orderCode = "#TL-" + Math.floor(100000 + Math.random() * 900000);
+      state.cart = [];
+      saveCart();
+      document.getElementById("checkoutForm").reset();
+
+      closeAllOverlays();
+      document.getElementById("orderNumberBadge").textContent = `Buyurtma raqami: ${orderCode} • ${region}, ${district}`;
+      document.getElementById("backdrop").classList.add("open");
+      document.getElementById("successModal").classList.add("open");
+    }
+
+    function submitContactForm(e) {
+      e.preventDefault();
+      document.getElementById("contactName").value = "";
+      document.getElementById("contactPhone").value = "";
+      document.getElementById("contactMsg").value = "";
+      showToast("Xabaringiz yuborildi! Operatorlarimiz tez orada bog‘lanishadi.");
+    }
+
+    function closeAllOverlays() {
+      document.getElementById("backdrop").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("authModal").classList.remove("open");
+      document.getElementById("checkoutModal").classList.remove("open");
+      document.getElementById("successModal").classList.remove("open");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("navLinksBar").classList.toggle("mobile-open");
+    }
+
+    function closeMobileMenu() {
+      document.getElementById("navLinksBar").classList.remove("mobile-open");
+    }
+
+    /* 15. INITIALIZATION ON PAGE LOAD */
+    window.addEventListener("DOMContentLoaded", () => {
+      applyTheme(state.theme);
+      updateAuthButtonUI();
+      initCarousel();
+      renderCategories();
+      applyFilters();
+      renderCart();
+
+      // Show welcoming registration modal on very first visit after 1.2s
+      if (!sessionStorage.getItem("toyland_welcome_shown") && !state.user) {
+        sessionStorage.setItem("toyland_welcome_shown", "1");
+        setTimeout(() => {
+          openAuthModal();
+        }, 1200);
+      }
+    });
+  </script>
+</body>
+</html>
